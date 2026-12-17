@@ -32,7 +32,6 @@
 #define RANGE_MIN 0.0
 #define RANGE_MAX 5.0
 
-/* Print 2D matrix with row and column indices */
 void print_matrix(double A[MAX_N][MAX_N], int n) {
     printf("\nEntered matrix A[%d][%d]:\n", n, n);
     printf("     ");
@@ -54,9 +53,6 @@ void print_matrix(double A[MAX_N][MAX_N], int n) {
     }
 }
 
-/* Algorithm #1: Standard binary search in-place on the skew diagonal
-   Direction: bottom-left (k=0 -> A[n-1][0]) to top-right (k=n-1 -> A[0][n-1])
-   Order: non-increasing (A[n-1][0] >= A[n-2][1] >= ... >= A[0][n-1]) */
 bool binary_search_skew_diag(double A[MAX_N][MAX_N], int n,
                              int *out_row, int *out_col, int *out_k, int *out_steps) {
     int L = 0;
